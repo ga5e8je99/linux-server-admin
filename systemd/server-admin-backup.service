@@ -1,0 +1,10 @@
+[Unit]
+Description=Server backup with rotation (linux-server-admin)
+
+[Service]
+Type=oneshot
+ExecStart=/opt/linux-server-admin/scripts/60-backup.sh
+# Edit BACKUP_PATHS and KEEP here if you need other values:
+Environment=KEEP=7
+Nice=10
+IOSchedulingClass=idle
